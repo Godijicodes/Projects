@@ -38,24 +38,8 @@ const GOV_STATS = [
   { v: '98.6%', l: 'Data Accuracy' },
 ]
 
-const LEGEND = [
-  { t: 'Government Land', c: '#38bdf8' },
-  { t: 'Private Land', c: '#a78bfa' },
-  { t: 'Under Acquisition', c: '#fbbf24' },
-  { t: 'Acquired', c: '#34d399' },
-  { t: 'Railway Corridor', c: '#f87171' },
-  { t: 'Highway Corridor', c: '#fb923c' },
-  { t: 'Water Bodies', c: '#22d3ee' },
-]
-
-const PROGRESS = [
-  { t: 'Survey', n: '12,843' },
-  { t: 'Notification', n: '8,671' },
-  { t: 'Objection', n: '2,143' },
-  { t: 'Award', n: '5,287' },
-  { t: 'Possession', n: '3,921' },
-  { t: 'Completed', n: '1,256' },
-]
+// LEGEND + PROGRESS removed — legendbug fix (was bottom-left floating cards)
+// (kept types for no-break if re-added later)
 
 const WORKFLOW = [
   { n: '01', t: 'Corridor Alignment', d: 'Match project corridors against thousands of cadastral plots.', icon: RouteIcon },
@@ -379,40 +363,8 @@ export default function Landing() {
           </div>
         </div>
 
-        {/* BOTTOM floating cards */}
-        <div className="absolute bottom-4 left-4 right-4 z-10 hidden items-end justify-between gap-4 xl:flex">
-          {/* Legend */}
-          <div className="w-52 rounded-2xl border border-white/10 bg-black/75 p-4 backdrop-blur-xl">
-            <div className="mb-2.5 text-[12px] font-bold text-white">Legend</div>
-            <div className="grid grid-cols-1 gap-1.5">
-              {LEGEND.map((l) => (
-                <div key={l.t} className="flex items-center gap-2 text-[11px] text-mist">
-                  <span className="h-2.5 w-2.5 rounded-sm" style={{ background: l.c }} /> {l.t}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Progress */}
-          <div className="max-w-lg flex-1 rounded-2xl border border-white/10 bg-black/75 p-4 backdrop-blur-xl">
-            <div className="mb-3 text-[12px] font-bold text-white">Acquisition Progress Overview</div>
-            <div className="flex items-center justify-between">
-              {PROGRESS.map((p, i) => (
-                <div key={p.t} className="flex flex-1 items-center">
-                  <div className="flex flex-col items-center gap-1 text-center">
-                    <div className={`grid h-6 w-6 place-items-center rounded-full ${i < 5 ? 'bg-white text-black' : 'border border-white/30 text-mist'}`}>
-                      {i < 5 ? <Check className="h-3.5 w-3.5" /> : <span className="text-[10px]">{i + 1}</span>}
-                    </div>
-                    <div className="font-display text-[13px] font-extrabold tabnum text-white">{p.n}</div>
-                    <div className="text-[9px] text-mist">{p.t}</div>
-                  </div>
-                  {i < PROGRESS.length - 1 && <div className="mx-1 h-px flex-1 bg-white/15" />}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Risk donut */}
+        {/* BOTTOM floating — only risk donut (Legend + Progress removed per legendbug) */}
+        <div className="absolute bottom-4 right-4 z-10 hidden xl:flex">
           <div className="w-64 rounded-2xl border border-white/10 bg-black/75 p-4 backdrop-blur-xl">
             <div className="mb-1 text-[12px] font-bold text-white">AI Risk Analysis</div>
             <div className="flex items-center gap-3">
